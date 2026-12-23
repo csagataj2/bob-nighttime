@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 - 2026-12-23
+
+- Added an "Open ambush journal page" link to the Night Ambushes dialog, opening the selected region's Ambushes journal page in read-only view mode.
+
 ## 1.0.3 - 2026-12-23
 
 - Moved the nightmare journal page link into the GM-only details block so players only see the plain chapter name.

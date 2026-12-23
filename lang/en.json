@@ -29,6 +29,7 @@
       "Title": "Night Ambush Check",
       "Region": "Region",
       "PreviewLabel": "Flat Check",
+      "OpenJournal": "Open ambush journal page",
       "AronRank2": "Aron Mordimus has support rank 2+ (all ambush flat check DCs become 2)",
       "Whisper": "Whisper the result to the GM (secret check)",
       "Hint": "Attempt this check once during a night's rest in an unsafe area. Safe havens such as Orm's Rest require no check.",

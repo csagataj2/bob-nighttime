@@ -166,7 +166,8 @@ export class AmbushesDialog extends HandlebarsApplicationMixin(Application) {
         ambush: {
           dc: region.ambush.dc,
           level: region.ambush.level,
-          creatureLabel: region.ambush.creatureLabel
+          creatureLabel: region.ambush.creatureLabel,
+          sourceUuid: region.ambush.sourceUuid
         }
       }));
 

@@ -19,6 +19,11 @@
             <strong>{{localize "BOB_NIGHTMARES.Ambushes.PreviewLabel"}} DC <span class="bnm-dc-value">{{ambush.dc}}</span></strong>
             — {{ambush.level}}: {{ambush.creatureLabel}}
         </p>
+        <p class="bnm-detail-line">
+            <a class="content-link" data-link draggable="true" data-uuid="{{ambush.sourceUuid}}">
+                <i class="fa-solid fa-book-open" inert></i> {{localize "BOB_NIGHTMARES.Ambushes.OpenJournal"}}
+            </a>
+        </p>
     </div>
     {{/each}}
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 - 2026-12-23
+
+- Removed remaining adventure-specific wording from the module source: Lucid Nightmares Maximum RP is now read from the installed journals, and card/effect summaries use the module's own wording.
+- Replaced README screenshots with crops that do not show journal-derived prose.
+
 ## 2.0.0 - 2026-12-23
 
 - Rebranded the module from **Bastion of Blasphemies Nightmares** (`bob-nightmares`) to **Bastion of Blasphemies Nighttime** (`bob-nighttime`) to reflect that it handles both Nightmares and Night Ambushes.

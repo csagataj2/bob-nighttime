@@ -28,7 +28,7 @@ export async function ensureUnsettledEffect() {
     img: "icons/magic/control/fear-fright-monster-grin-red-orange.webp",
     system: {
       description: {
-        value: "<p>You remain unsettled by the nightmare for 24 hours. The first time during this period when you gain the @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} condition, increase the value of the condition by 1. This is a curse effect.</p>"
+        value: "<p>Nightmare aftereffect (24 hours; curse). The first time you become @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} during this time, increase its value by 1.</p>"
       },
       rules: [],
       slug: "unsettled",

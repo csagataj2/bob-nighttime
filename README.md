@@ -31,15 +31,15 @@ This module does not contain Bastion module code, journal prose, artwork, fonts,
 
 *The **Night Ambushes** dialog with the region flat check, journal link, Aron Mordimus option, and whisper option.*
 
-![Nightmare chat card with checks, effects, and GM details](docs/images/nightmare-card.png)
+![Top of the Nightmare chat card showing effect links](docs/images/nightmare-card.png)
 
-*The **Nightmare** chat card with the Will save, GM-only effect drag links, critical failure text, and clickable Lucid Nightmare Research checks.*
+*The top of the **Nightmare** chat card showing the header, GM-only source link, phobia effect, and Unsettled effect link. Journal-derived paragraphs are omitted from this screenshot.*
 
-![Night Ambush chat card showing a failed flat check](docs/images/ambush-card.png)
+![Top of the Night Ambush result card after a failed flat check](docs/images/ambush-card.png)
 
-*The **Night Ambush** result card after a failed flat check, with encounter link, ambush notes, and night rules.*
+*The top of the **Night Ambush** result card after a failed flat check, showing the encounter link. Journal-derived ambush notes are omitted from this screenshot.*
 
-Screenshots use the module running in a test world with the Bastion of Blasphemies journals imported.
+Screenshots use the module running in a test world with the Bastion of Blasphemies journals imported. Journal prose is read from the installed journals at runtime and is never bundled in this repository.
 
 ## Requirements
 

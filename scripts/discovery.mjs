@@ -254,6 +254,33 @@ export function discoverRegions() {
 }
 
 /**
+ * Read the Lucid Nightmares Maximum RP value from the installed journals.
+ * @returns {number|null}
+ */
+export function discoverLucidMaxRP() {
+  const journals = game.journal?.contents ?? game.journal ?? [];
+  for (const journal of journals) {
+    const pages = journal.pages?.contents ?? journal.pages ?? [];
+    for (const page of pages) {
+      const content = String(page?.text?.content ?? "");
+      if (!/Lucid\s+Nightmares:/i.test(content)) continue;
+      const htmlMatch = /<strong>Lucid\s+Nightmares:<\/strong>[\s\S]{0,2500}?<strong>Maximum\s+RP<\/strong>\s*(\d+)/i.exec(content);
+      if (htmlMatch) {
+        const value = Number(htmlMatch[1]);
+        if (Number.isFinite(value)) return value;
+      }
+      const text = content.replace(/<[^>]+>/g, " ");
+      const textMatch = /Lucid\s+Nightmares:[\s\S]{0,2500}?Maximum\s+RP\s*(\d+)/i.exec(text);
+      if (textMatch) {
+        const value = Number(textMatch[1]);
+        if (Number.isFinite(value)) return value;
+      }
+    }
+  }
+  return null;
+}
+
+/**
  * The current Campaign Manager active area id, falling back to the shore.
  * @returns {string}
  */

@@ -1,5 +1,5 @@
 import {NIGHT_TRAITS} from "./constants.mjs";
-import {resolveItemByUuid} from "./discovery.mjs";
+import {discoverLucidMaxRP, resolveItemByUuid} from "./discovery.mjs";
 import {ensureUnsettledEffect} from "./effects.mjs";
 
 const {TextEditor} = foundry.applications.ux;
@@ -82,6 +82,10 @@ export async function buildNightmareContent(region) {
     .join("");
 
   const phobiaName = nm.phobiaLabel || "Chapter phobia";
+  const maxRP = discoverLucidMaxRP();
+  const researchHeading = maxRP === null
+    ? "Lucid Nightmares Research"
+    : `Lucid Nightmares Research (Maximum RP ${maxRP})`;
 
   return `
 <div class="pf2e chat-card item-card bob-nighttime-card" data-region="${escapeHTML(region.key)}">
@@ -93,7 +97,7 @@ export async function buildNightmareContent(region) {
         </div>
     </header>
     <div class="card-content">
-        <p>The dream begins with the sinister figure carrying his staff and eerie green-glowing lantern...</p>
+        <p>A nightmare seizes the party as they sleep.</p>
         <section class="tags paizo-style">${traitTags}</section>
 
         <div class="bnt-gm-details" data-visibility="gm">
@@ -112,16 +116,16 @@ export async function buildNightmareContent(region) {
             </div>
 
             <div class="bnt-research">
-                <p><strong>Lucid Nightmares Research (Maximum RP 5)</strong></p>
+                <p><strong>${escapeHTML(researchHeading)}</strong></p>
                 <p>${researchHtml}</p>
             </div>
 
             <hr/>
             <ul class="bnt-outcomes">
-                <li><strong>Critical Success:</strong> Lucid nightmare — the PC may attempt the Research checks above; no ill effect on waking.</li>
+                <li><strong>Critical Success:</strong> Lucid nightmare: the PC may use the Research checks above and wakes unaffected.</li>
                 <li><strong>Success:</strong> No effect.</li>
-                <li><strong>Failure:</strong> Unsettled for 24 hours. The first time during this period when the PC gains the Frightened condition, increase its value by 1 (curse effect).</li>
-                <li><strong>Critical Failure:</strong> As failure, plus the chapter's phobia effect for 24 hours. Once a PC endures this chapter's phobia, later Critical Failures are treated as Failures until the next region is unlocked.</li>
+                <li><strong>Failure:</strong> The PC is Unsettled for 24 hours (curse); the first Frightened condition gained during that time increases by 1.</li>
+                <li><strong>Critical Failure:</strong> As failure, plus the chapter's phobia for 24 hours. Once this chapter's phobia has been endured, later critical failures count as failures until the next region is unlocked.</li>
             </ul>
         </div>
     </div>
@@ -178,7 +182,7 @@ export async function buildAmbushContent(region, outcome) {
                 ${rulesHtml}
             </div>
             <p><strong>Source:</strong> ${sourceLink}</p>
-            <p><strong>Night rules:</strong> After dark, enemies gain a +1 circumstance bonus to initiative checks and to saving throws against holy effects; PCs take a −1 circumstance penalty to saving throws against fear effects.</p>
+            <p><strong>Night rules:</strong> Nightfall grants enemies a +1 circumstance bonus to initiative and saves against holy, and gives PCs a −1 circumstance penalty to saves against fear.</p>
         </div>`}
     </div>
     <footer class="card-footer">

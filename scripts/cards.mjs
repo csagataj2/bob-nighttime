@@ -89,7 +89,7 @@ export async function buildNightmareContent(region) {
         <img src="icons/svg/sleep.svg" title="${escapeHTML(nm.title)}" width="36" height="36" alt=""/>
         <div class="bnm-card-titles">
             <h3>Nightmare: ${escapeHTML(nm.title)}</h3>
-            <p class="bnm-chapter"><em>${sourceLink}</em></p>
+            <p class="bnm-chapter"><em>${escapeHTML(region.areaTitle)}</em></p>
         </div>
     </header>
     <div class="card-content">
@@ -97,6 +97,7 @@ export async function buildNightmareContent(region) {
         <section class="tags paizo-style">${traitTags}</section>
 
         <div class="bnm-gm-details" data-visibility="gm">
+            <p class="bnm-source"><strong>Source:</strong> ${sourceLink}</p>
             <p class="bnm-effect-line">
                 <strong>Phobia effect (${escapeHTML(phobiaName)}):</strong>
                 ${effectLink(phobiaItem, `Effect: ${nm.phobiaLabel}`)}

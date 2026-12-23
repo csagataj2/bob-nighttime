@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 - 2026-12-23
+
+- Moved the nightmare journal page link into the GM-only details block so players only see the plain chapter name.
+
 ## 1.0.2 - 2026-12-23
 
 - Removed the "(drag onto affected character)" hint from the Nightmare card and placed the Unsettled effect link on its own line after a blank line following the "Unsettled effect:" label.

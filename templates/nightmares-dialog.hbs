@@ -19,7 +19,7 @@
         <p class="bnm-detail-line"><strong>{{localize "BOB_NIGHTMARES.Nightmares.WillSave"}}:</strong> DC {{nightmare.dc}}</p>
         <p class="bnm-detail-line"><strong>{{localize "BOB_NIGHTMARES.Nightmares.Phobia"}}:</strong> {{nightmare.phobiaLabel}}{{#unless nightmare.effectFound}} <span class="bnm-warning">{{localize "BOB_NIGHTMARES.Nightmares.EffectMissing"}}</span>{{/unless}}</p>
         <p class="bnm-detail-line">
-            <a class="content-link" data-action="openJournal" data-uuid="{{nightmare.sourceUuid}}">
+            <a class="content-link" data-link draggable="true" data-uuid="{{nightmare.sourceUuid}}">
                 <i class="fa-solid fa-book-open" inert></i> {{localize "BOB_NIGHTMARES.Nightmares.OpenJournal"}}
             </a>
         </p>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 - 2026-12-23
+
+- Changed the Nightmares dialog's journal link to use Foundry's native journal content link, opening the Lucid Nightmares page in read-only view mode.
+
 ## 1.0.0 - 2026-12-23
 
 - Initial public release.

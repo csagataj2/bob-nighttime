@@ -29,8 +29,7 @@ export class NightmaresDialog extends HandlebarsApplicationMixin(Application) {
     position: {width: 560},
     actions: {
       cancel: NightmaresDialog.#onCancel,
-      trigger: NightmaresDialog.#onTrigger,
-      openJournal: NightmaresDialog.#onOpenJournal
+      trigger: NightmaresDialog.#onTrigger
     }
   };
 
@@ -101,13 +100,6 @@ export class NightmaresDialog extends HandlebarsApplicationMixin(Application) {
 
   static async #onCancel() {
     await this.close();
-  }
-
-  static async #onOpenJournal(event, target) {
-    const uuid = target?.dataset?.uuid;
-    if (!uuid) return;
-    const document = await fromUuid(uuid);
-    document?.sheet?.render({force: true});
   }
 
   static async #onTrigger() {

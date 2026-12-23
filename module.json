@@ -2,7 +2,7 @@
   "id": "bob-nighttime",
   "title": "Bastion of Blasphemies Nighttime",
   "description": "An unofficial companion module for Pathfinder: Bastion of Blasphemies. Turns the Nightmares and Night Ambushes macros into a maintained module: chapter-aware dialogs, effect drag links, clickable Lucid Nightmare research checks, and ambush cards discovered from the installed Bastion journals. Requires the PF2e system and the Bastion of Blasphemies module.",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "authors": [
     {
       "name": "csagataj2",
@@ -12,7 +12,7 @@
   ],
   "url": "https://github.com/csagataj2/bob-nighttime",
   "manifest": "https://github.com/csagataj2/bob-nighttime/releases/latest/download/module.json",
-  "download": "https://github.com/csagataj2/bob-nighttime/releases/download/v2.0.1/bob-nighttime.zip",
+  "download": "https://github.com/csagataj2/bob-nighttime/releases/download/v2.0.2/bob-nighttime.zip",
   "license": "https://github.com/csagataj2/bob-nighttime/blob/main/LICENSE",
   "readme": "https://github.com/csagataj2/bob-nighttime/blob/main/README.md",
   "bugs": "https://github.com/csagataj2/bob-nighttime/issues",

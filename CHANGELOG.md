@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 - 2026-12-23
+
+- Rephrased the ambush card's night-rules summary to avoid any verbatim wording overlap with the adventure text.
+
 ## 2.0.1 - 2026-12-23
 
 - Removed remaining adventure-specific wording from the module source: Lucid Nightmares Maximum RP is now read from the installed journals, and card/effect summaries use the module's own wording.

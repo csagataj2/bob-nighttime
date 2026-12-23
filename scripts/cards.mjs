@@ -182,7 +182,7 @@ export async function buildAmbushContent(region, outcome) {
                 ${rulesHtml}
             </div>
             <p><strong>Source:</strong> ${sourceLink}</p>
-            <p><strong>Night rules:</strong> Nightfall grants enemies a +1 circumstance bonus to initiative and saves against holy, and gives PCs a −1 circumstance penalty to saves against fear.</p>
+            <p><strong>Night rules:</strong> At night, enemies get +1 circumstance on initiative and holy-effect saves; PCs take −1 circumstance on fear saves.</p>
         </div>`}
     </div>
     <footer class="card-footer">

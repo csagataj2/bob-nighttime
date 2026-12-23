@@ -1,0 +1,49 @@
+{
+  "BOB_NIGHTMARES": {
+    "Environment": {
+      "Legend": "Nightmares & Ambushes",
+      "Hint": "Resolve Bastardhall's nightly nightmare or roll the ambush flat check for an unsafe rest.",
+      "Nightmares": "Nightmares",
+      "NightmaresTooltip": "Trigger a Bastardhall nightmare",
+      "Ambushes": "Night Ambushes",
+      "AmbushesTooltip": "Roll the night ambush flat check"
+    },
+    "Nightmares": {
+      "Title": "Trigger Bastardhall Nightmare",
+      "Region": "Select Region",
+      "WillSave": "Resist Nightmare",
+      "Phobia": "Phobia effect",
+      "EffectMissing": "(effect item not found in world)",
+      "OpenJournal": "Open nightmare journal page",
+      "Party": "Target party members",
+      "PartyHint": "Selected party tokens are targeted for the Will save card.",
+      "NoPartyTokens": "No party member tokens are present on the current scene.",
+      "Hint": "Publishes a Nightmare chat card with a clickable Will save and GM-only effect drag links.",
+      "Cancel": "Cancel",
+      "Trigger": "Trigger Nightmare",
+      "LoadError": "No Lucid Nightmares journal pages were found. Make sure the Bastion of Blasphemies journals are imported into this world.",
+      "ErrorNoRegion": "Please select a valid nightmare region.",
+      "ErrorNoTargets": "No party member tokens are present on the current scene."
+    },
+    "Ambushes": {
+      "Title": "Night Ambush Check",
+      "Region": "Region",
+      "PreviewLabel": "Flat Check",
+      "AronRank2": "Aron Mordimus has support rank 2+ (all ambush flat check DCs become 2)",
+      "Whisper": "Whisper the result to the GM (secret check)",
+      "Hint": "Attempt this check once during a night's rest in an unsafe area. Safe havens such as Orm's Rest require no check.",
+      "Cancel": "Cancel",
+      "Roll": "Roll Ambush Check",
+      "Speaker": "Night Ambush",
+      "LoadError": "No Ambush journal pages were found. Make sure the Bastion of Blasphemies journals are imported into this world.",
+      "ErrorNoRegion": "Please select a valid ambush region."
+    },
+    "Speaker": {
+      "Nightmare": "Nightmare"
+    },
+    "GmOnly": "Only a Gamemaster can open the Nightmares tools.",
+    "Notifications": {
+      "Error": "Bastion Nightmares: {message}"
+    }
+  }
+}

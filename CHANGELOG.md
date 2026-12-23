@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0 - 2026-12-23
+
+- Initial public release.
+- Added Nightmares and Night Ambushes buttons to the Environment tab of the Campaign Manager.
+- Added chapter-aware Nightmares dialog with current-region preselection, nightmare details and party target selection.
+- Added Nightmare chat cards with proper PF2e Will check options, journal source links, critical-failure text, clickable Lucid Nightmare Research checks and GM-only effect drag links.
+- Resolved phobia effects by journal item UUID (fixing the Chapter 8 `Aracnophobia` name mismatch) and added a module-managed Unsettled effect with the 24-hour duration and rule description.
+- Added the bundled Night Ambushes flat-check dialog (Aron Mordimus rank 2+ and whisper options) and result card with encounter details.
+- Kept effect drag links working on old macro cards after a reload.
+- Exposed a macro API for opening either dialog or triggering either workflow from macros.

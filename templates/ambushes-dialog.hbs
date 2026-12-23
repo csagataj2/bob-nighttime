@@ -1,0 +1,47 @@
+<form class="bnm-form standard-form">
+    {{#if loadError}}
+    <p class="bnm-warning">{{localize "BOB_NIGHTMARES.Ambushes.LoadError"}}</p>
+    {{else}}
+    <div class="form-group">
+        <label for="bnm-ambush-region">{{localize "BOB_NIGHTMARES.Ambushes.Region"}}</label>
+        <div class="form-fields">
+            <select id="bnm-ambush-region" name="region">
+                {{#each regions}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{areaTitle}}</option>
+                {{/each}}
+            </select>
+        </div>
+    </div>
+
+    {{#each regions}}
+    <div class="bnm-region-detail bnm-ambush-detail" data-region="{{key}}" data-base-dc="{{ambush.dc}}" {{#unless selected}}hidden{{/unless}}>
+        <p class="bnm-ambush-preview">
+            <strong>{{localize "BOB_NIGHTMARES.Ambushes.PreviewLabel"}} DC <span class="bnm-dc-value">{{ambush.dc}}</span></strong>
+            — {{ambush.level}}: {{ambush.creatureLabel}}
+        </p>
+    </div>
+    {{/each}}
+
+    <div class="form-group">
+        <label class="checkbox">
+            <input type="checkbox" name="aronRank2">
+            {{localize "BOB_NIGHTMARES.Ambushes.AronRank2"}}
+        </label>
+    </div>
+    <div class="form-group">
+        <label class="checkbox">
+            <input type="checkbox" name="whisper">
+            {{localize "BOB_NIGHTMARES.Ambushes.Whisper"}}
+        </label>
+    </div>
+
+    <p class="hint">{{localize "BOB_NIGHTMARES.Ambushes.Hint"}}</p>
+
+    <footer class="form-footer">
+        <button type="button" data-action="cancel">{{localize "BOB_NIGHTMARES.Ambushes.Cancel"}}</button>
+        <button type="button" class="bright" data-action="roll">
+            <i class="fa-solid fa-dice-d20" inert></i> {{localize "BOB_NIGHTMARES.Ambushes.Roll"}}
+        </button>
+    </footer>
+    {{/if}}
+</form>

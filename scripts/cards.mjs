@@ -102,9 +102,8 @@ export async function buildNightmareContent(region) {
                 ${effectLink(phobiaItem, `Effect: ${nm.phobiaLabel}`)}
             </p>
             <p class="bnm-effect-line">
-                <strong>Unsettled effect:</strong>
+                <strong>Unsettled effect:</strong><br/><br/>
                 ${effectLink(unsettledItem, "Effect: Unsettled")}
-                <span class="bnm-hint">(drag onto affected character)</span>
             </p>
 
             <div class="bnm-critical">

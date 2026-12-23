@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 - 2026-12-23
+
+- Removed the "(drag onto affected character)" hint from the Nightmare card and placed the Unsettled effect link on its own line after a blank line following the "Unsettled effect:" label.
+
 ## 1.0.1 - 2026-12-23
 
 - Changed the Nightmares dialog's journal link to use Foundry's native journal content link, opening the Lucid Nightmares page in read-only view mode.

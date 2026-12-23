@@ -1,11 +1,11 @@
-<form class="bnm-form standard-form">
+<form class="bnt-form standard-form">
     {{#if loadError}}
-    <p class="bnm-warning">{{localize "BOB_NIGHTMARES.Nightmares.LoadError"}}</p>
+    <p class="bnt-warning">{{localize "BOB_NIGHTTIME.Nightmares.LoadError"}}</p>
     {{else}}
     <div class="form-group">
-        <label for="bnm-nightmare-region">{{localize "BOB_NIGHTMARES.Nightmares.Region"}}</label>
+        <label for="bnt-nightmare-region">{{localize "BOB_NIGHTTIME.Nightmares.Region"}}</label>
         <div class="form-fields">
-            <select id="bnm-nightmare-region" name="region">
+            <select id="bnt-nightmare-region" name="region">
                 {{#each regions}}
                 <option value="{{key}}" {{#if selected}}selected{{/if}}>{{areaTitle}} — {{nightmare.title}}</option>
                 {{/each}}
@@ -14,40 +14,40 @@
     </div>
 
     {{#each regions}}
-    <div class="bnm-region-detail" data-region="{{key}}" {{#unless selected}}hidden{{/unless}}>
-        <p class="bnm-detail-line"><strong>{{nightmare.title}}</strong></p>
-        <p class="bnm-detail-line"><strong>{{localize "BOB_NIGHTMARES.Nightmares.WillSave"}}:</strong> DC {{nightmare.dc}}</p>
-        <p class="bnm-detail-line"><strong>{{localize "BOB_NIGHTMARES.Nightmares.Phobia"}}:</strong> {{nightmare.phobiaLabel}}{{#unless nightmare.effectFound}} <span class="bnm-warning">{{localize "BOB_NIGHTMARES.Nightmares.EffectMissing"}}</span>{{/unless}}</p>
-        <p class="bnm-detail-line">
+    <div class="bnt-region-detail" data-region="{{key}}" {{#unless selected}}hidden{{/unless}}>
+        <p class="bnt-detail-line"><strong>{{nightmare.title}}</strong></p>
+        <p class="bnt-detail-line"><strong>{{localize "BOB_NIGHTTIME.Nightmares.WillSave"}}:</strong> DC {{nightmare.dc}}</p>
+        <p class="bnt-detail-line"><strong>{{localize "BOB_NIGHTTIME.Nightmares.Phobia"}}:</strong> {{nightmare.phobiaLabel}}{{#unless nightmare.effectFound}} <span class="bnt-warning">{{localize "BOB_NIGHTTIME.Nightmares.EffectMissing"}}</span>{{/unless}}</p>
+        <p class="bnt-detail-line">
             <a class="content-link" data-link draggable="true" data-uuid="{{nightmare.sourceUuid}}">
-                <i class="fa-solid fa-book-open" inert></i> {{localize "BOB_NIGHTMARES.Nightmares.OpenJournal"}}
+                <i class="fa-solid fa-book-open" inert></i> {{localize "BOB_NIGHTTIME.Nightmares.OpenJournal"}}
             </a>
         </p>
     </div>
     {{/each}}
 
-    <fieldset class="bnm-party">
-        <legend>{{localize "BOB_NIGHTMARES.Nightmares.Party"}}</legend>
+    <fieldset class="bnt-party">
+        <legend>{{localize "BOB_NIGHTTIME.Nightmares.Party"}}</legend>
         {{#if party.length}}
         {{#each party}}
-        <label class="checkbox bnm-party-member">
+        <label class="checkbox bnt-party-member">
             <input type="checkbox" name="actors" value="{{id}}" checked>
             <img src="{{img}}" width="24" height="24" alt=""/>
             <span>{{name}}</span>
         </label>
         {{/each}}
-        <p class="hint">{{localize "BOB_NIGHTMARES.Nightmares.PartyHint"}}</p>
+        <p class="hint">{{localize "BOB_NIGHTTIME.Nightmares.PartyHint"}}</p>
         {{else}}
-        <p class="bnm-warning">{{localize "BOB_NIGHTMARES.Nightmares.NoPartyTokens"}}</p>
+        <p class="bnt-warning">{{localize "BOB_NIGHTTIME.Nightmares.NoPartyTokens"}}</p>
         {{/if}}
     </fieldset>
 
-    <p class="hint">{{localize "BOB_NIGHTMARES.Nightmares.Hint"}}</p>
+    <p class="hint">{{localize "BOB_NIGHTTIME.Nightmares.Hint"}}</p>
 
     <footer class="form-footer">
-        <button type="button" data-action="cancel">{{localize "BOB_NIGHTMARES.Nightmares.Cancel"}}</button>
+        <button type="button" data-action="cancel">{{localize "BOB_NIGHTTIME.Nightmares.Cancel"}}</button>
         <button type="button" class="bright" data-action="trigger" {{#unless party.length}}disabled{{/unless}}>
-            <i class="fa-solid fa-ghost" inert></i> {{localize "BOB_NIGHTMARES.Nightmares.Trigger"}}
+            <i class="fa-solid fa-ghost" inert></i> {{localize "BOB_NIGHTTIME.Nightmares.Trigger"}}
         </button>
     </footer>
     {{/if}}

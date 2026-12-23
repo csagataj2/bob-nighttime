@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 - 2026-12-23
+
+- Rebranded the module from **Bastion of Blasphemies Nightmares** (`bob-nightmares`) to **Bastion of Blasphemies Nighttime** (`bob-nighttime`) to reflect that it handles both Nightmares and Night Ambushes.
+- Renamed the global macro API from `bobNightmares` to `bobNighttime`, along with localization keys and CSS class prefixes.
+- Added UI screenshots to the README.
+
 ## 1.0.4 - 2026-12-23
 
 - Added an "Open ambush journal page" link to the Night Ambushes dialog, opening the selected region's Ambushes journal page in read-only view mode.

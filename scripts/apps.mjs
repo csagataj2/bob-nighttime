@@ -17,14 +17,14 @@ function selectRegion(regions, requested, activeKey) {
 
 export class NightmaresDialog extends HandlebarsApplicationMixin(Application) {
   static DEFAULT_OPTIONS = {
-    id: "bob-nightmares-dialog",
+    id: "bob-nighttime-dialog",
     tag: "div",
-    classes: ["bob-nightmares-app", "themed"],
+    classes: ["bob-nighttime-app", "themed"],
     window: {
-      title: "BOB_NIGHTMARES.Nightmares.Title",
+      title: "BOB_NIGHTTIME.Nightmares.Title",
       icon: "fa-solid fa-ghost",
       resizable: false,
-      contentClasses: ["bob-nightmares-dialog"]
+      contentClasses: ["bob-nighttime-dialog"]
     },
     position: {width: 560},
     actions: {
@@ -79,14 +79,14 @@ export class NightmaresDialog extends HandlebarsApplicationMixin(Application) {
     this.#domAbort = new AbortController();
     const {signal} = this.#domAbort;
 
-    const form = this.element?.querySelector("form.bnm-form");
+    const form = this.element?.querySelector("form.bnt-form");
     if (!form) return;
     form.addEventListener("submit", (event) => event.preventDefault(), {signal});
 
     const select = form.querySelector("select[name='region']");
     select?.addEventListener("change", () => {
       const value = select.value;
-      for (const detail of form.querySelectorAll(".bnm-region-detail")) {
+      for (const detail of form.querySelectorAll(".bnt-region-detail")) {
         detail.hidden = detail.dataset.region !== value;
       }
     }, {signal});
@@ -103,16 +103,16 @@ export class NightmaresDialog extends HandlebarsApplicationMixin(Application) {
   }
 
   static async #onTrigger() {
-    const form = this.element?.querySelector("form.bnm-form");
+    const form = this.element?.querySelector("form.bnt-form");
     if (!form) return;
     const regionKey = form.querySelector("select[name='region']")?.value;
     const actorIds = [...form.querySelectorAll("input[name='actors']:checked")].map((input) => input.value);
     if (!regionKey) {
-      ui.notifications.warn(game.i18n.localize("BOB_NIGHTMARES.Nightmares.ErrorNoRegion"));
+      ui.notifications.warn(game.i18n.localize("BOB_NIGHTTIME.Nightmares.ErrorNoRegion"));
       return;
     }
     if (!actorIds.length) {
-      ui.notifications.warn(game.i18n.localize("BOB_NIGHTMARES.Nightmares.ErrorNoTargets"));
+      ui.notifications.warn(game.i18n.localize("BOB_NIGHTTIME.Nightmares.ErrorNoTargets"));
       return;
     }
 
@@ -120,8 +120,8 @@ export class NightmaresDialog extends HandlebarsApplicationMixin(Application) {
       const triggered = await triggerNightmare(regionKey, {actorIds});
       if (triggered) await this.close();
     } catch(error) {
-      console.error("bob-nightmares |", error);
-      ui.notifications.error(game.i18n.format("BOB_NIGHTMARES.Notifications.Error", {
+      console.error("bob-nighttime |", error);
+      ui.notifications.error(game.i18n.format("BOB_NIGHTTIME.Notifications.Error", {
         message: error?.message ?? String(error)
       }));
     }
@@ -130,14 +130,14 @@ export class NightmaresDialog extends HandlebarsApplicationMixin(Application) {
 
 export class AmbushesDialog extends HandlebarsApplicationMixin(Application) {
   static DEFAULT_OPTIONS = {
-    id: "bob-nightmares-ambushes-dialog",
+    id: "bob-nighttime-ambushes-dialog",
     tag: "div",
-    classes: ["bob-nightmares-app", "themed"],
+    classes: ["bob-nighttime-app", "themed"],
     window: {
-      title: "BOB_NIGHTMARES.Ambushes.Title",
+      title: "BOB_NIGHTTIME.Ambushes.Title",
       icon: "fa-solid fa-campground",
       resizable: false,
-      contentClasses: ["bob-nightmares-dialog"]
+      contentClasses: ["bob-nighttime-dialog"]
     },
     position: {width: 540},
     actions: {
@@ -186,7 +186,7 @@ export class AmbushesDialog extends HandlebarsApplicationMixin(Application) {
     this.#domAbort = new AbortController();
     const {signal} = this.#domAbort;
 
-    const form = this.element?.querySelector("form.bnm-form");
+    const form = this.element?.querySelector("form.bnt-form");
     if (!form) return;
     form.addEventListener("submit", (event) => event.preventDefault(), {signal});
 
@@ -195,11 +195,11 @@ export class AmbushesDialog extends HandlebarsApplicationMixin(Application) {
 
     const syncDetails = () => {
       const value = select?.value;
-      for (const detail of form.querySelectorAll(".bnm-region-detail")) {
+      for (const detail of form.querySelectorAll(".bnt-region-detail")) {
         const visible = detail.dataset.region === value;
         detail.hidden = !visible;
         if (!visible) continue;
-        const dcValue = detail.querySelector(".bnm-dc-value");
+        const dcValue = detail.querySelector(".bnt-dc-value");
         const normalDc = detail.dataset.baseDc || dcValue?.textContent || "";
         if (dcValue) dcValue.textContent = aronCheckbox?.checked ? "2" : normalDc;
       }
@@ -221,13 +221,13 @@ export class AmbushesDialog extends HandlebarsApplicationMixin(Application) {
   }
 
   static async #onRoll() {
-    const form = this.element?.querySelector("form.bnm-form");
+    const form = this.element?.querySelector("form.bnt-form");
     if (!form) return;
     const regionKey = form.querySelector("select[name='region']")?.value;
     const aronRank2 = Boolean(form.querySelector("input[name='aronRank2']")?.checked);
     const whisper = Boolean(form.querySelector("input[name='whisper']")?.checked);
     if (!regionKey) {
-      ui.notifications.warn(game.i18n.localize("BOB_NIGHTMARES.Ambushes.ErrorNoRegion"));
+      ui.notifications.warn(game.i18n.localize("BOB_NIGHTTIME.Ambushes.ErrorNoRegion"));
       return;
     }
 
@@ -235,8 +235,8 @@ export class AmbushesDialog extends HandlebarsApplicationMixin(Application) {
       const posted = await rollAmbushCheck(regionKey, {aronRank2, whisper});
       if (posted) await this.close();
     } catch(error) {
-      console.error("bob-nightmares |", error);
-      ui.notifications.error(game.i18n.format("BOB_NIGHTMARES.Notifications.Error", {
+      console.error("bob-nighttime |", error);
+      ui.notifications.error(game.i18n.format("BOB_NIGHTTIME.Notifications.Error", {
         message: error?.message ?? String(error)
       }));
     }

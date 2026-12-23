@@ -1,11 +1,11 @@
-<form class="bnm-form standard-form">
+<form class="bnt-form standard-form">
     {{#if loadError}}
-    <p class="bnm-warning">{{localize "BOB_NIGHTMARES.Ambushes.LoadError"}}</p>
+    <p class="bnt-warning">{{localize "BOB_NIGHTTIME.Ambushes.LoadError"}}</p>
     {{else}}
     <div class="form-group">
-        <label for="bnm-ambush-region">{{localize "BOB_NIGHTMARES.Ambushes.Region"}}</label>
+        <label for="bnt-ambush-region">{{localize "BOB_NIGHTTIME.Ambushes.Region"}}</label>
         <div class="form-fields">
-            <select id="bnm-ambush-region" name="region">
+            <select id="bnt-ambush-region" name="region">
                 {{#each regions}}
                 <option value="{{key}}" {{#if selected}}selected{{/if}}>{{areaTitle}}</option>
                 {{/each}}
@@ -14,14 +14,14 @@
     </div>
 
     {{#each regions}}
-    <div class="bnm-region-detail bnm-ambush-detail" data-region="{{key}}" data-base-dc="{{ambush.dc}}" {{#unless selected}}hidden{{/unless}}>
-        <p class="bnm-ambush-preview">
-            <strong>{{localize "BOB_NIGHTMARES.Ambushes.PreviewLabel"}} DC <span class="bnm-dc-value">{{ambush.dc}}</span></strong>
+    <div class="bnt-region-detail bnt-ambush-detail" data-region="{{key}}" data-base-dc="{{ambush.dc}}" {{#unless selected}}hidden{{/unless}}>
+        <p class="bnt-ambush-preview">
+            <strong>{{localize "BOB_NIGHTTIME.Ambushes.PreviewLabel"}} DC <span class="bnt-dc-value">{{ambush.dc}}</span></strong>
             — {{ambush.level}}: {{ambush.creatureLabel}}
         </p>
-        <p class="bnm-detail-line">
+        <p class="bnt-detail-line">
             <a class="content-link" data-link draggable="true" data-uuid="{{ambush.sourceUuid}}">
-                <i class="fa-solid fa-book-open" inert></i> {{localize "BOB_NIGHTMARES.Ambushes.OpenJournal"}}
+                <i class="fa-solid fa-book-open" inert></i> {{localize "BOB_NIGHTTIME.Ambushes.OpenJournal"}}
             </a>
         </p>
     </div>
@@ -30,22 +30,22 @@
     <div class="form-group">
         <label class="checkbox">
             <input type="checkbox" name="aronRank2">
-            {{localize "BOB_NIGHTMARES.Ambushes.AronRank2"}}
+            {{localize "BOB_NIGHTTIME.Ambushes.AronRank2"}}
         </label>
     </div>
     <div class="form-group">
         <label class="checkbox">
             <input type="checkbox" name="whisper">
-            {{localize "BOB_NIGHTMARES.Ambushes.Whisper"}}
+            {{localize "BOB_NIGHTTIME.Ambushes.Whisper"}}
         </label>
     </div>
 
-    <p class="hint">{{localize "BOB_NIGHTMARES.Ambushes.Hint"}}</p>
+    <p class="hint">{{localize "BOB_NIGHTTIME.Ambushes.Hint"}}</p>
 
     <footer class="form-footer">
-        <button type="button" data-action="cancel">{{localize "BOB_NIGHTMARES.Ambushes.Cancel"}}</button>
+        <button type="button" data-action="cancel">{{localize "BOB_NIGHTTIME.Ambushes.Cancel"}}</button>
         <button type="button" class="bright" data-action="roll">
-            <i class="fa-solid fa-dice-d20" inert></i> {{localize "BOB_NIGHTMARES.Ambushes.Roll"}}
+            <i class="fa-solid fa-dice-d20" inert></i> {{localize "BOB_NIGHTTIME.Ambushes.Roll"}}
         </button>
     </footer>
     {{/if}}

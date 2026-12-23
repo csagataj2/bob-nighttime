@@ -263,7 +263,7 @@ export function getCurrentAreaKey() {
     const id = campaign?.activeArea?.id;
     if (REGION_KEYS.includes(id)) return id;
   } catch(error) {
-    console.warn("bob-nightmares | Could not read Bastion Campaign Manager state", error);
+    console.warn("bob-nighttime | Could not read Bastion Campaign Manager state", error);
   }
   return REGION_KEYS[0];
 }

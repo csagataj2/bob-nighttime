@@ -1,4 +1,4 @@
-export const MODULE_ID = "bob-nightmares";
+export const MODULE_ID = "bob-nighttime";
 export const BOB_MODULE_ID = "pf2e-bastion-of-blasphemies";
 export const BOB_MANAGER_ID = "bastion-campaign-manager";
 

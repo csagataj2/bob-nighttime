@@ -11,7 +11,7 @@ import {buildAmbushContent, buildNightmareContent} from "./cards.mjs";
 export async function triggerNightmare(regionKey, {actorIds = null} = {}) {
   const region = discoverRegions().find((entry) => entry.key === regionKey && entry.nightmare);
   if (!region) {
-    ui.notifications.error(game.i18n.localize("BOB_NIGHTMARES.Nightmares.ErrorNoRegion"));
+    ui.notifications.error(game.i18n.localize("BOB_NIGHTTIME.Nightmares.ErrorNoRegion"));
     return false;
   }
 
@@ -19,7 +19,7 @@ export async function triggerNightmare(regionKey, {actorIds = null} = {}) {
   const wantedIds = Array.isArray(actorIds) && actorIds.length ? new Set(actorIds) : null;
   const selectedActors = wantedIds ? party.filter((actor) => wantedIds.has(actor.id)) : party;
   if (!selectedActors.length) {
-    ui.notifications.warn(game.i18n.localize("BOB_NIGHTMARES.Nightmares.ErrorNoTargets"));
+    ui.notifications.warn(game.i18n.localize("BOB_NIGHTTIME.Nightmares.ErrorNoTargets"));
     return false;
   }
 
@@ -33,7 +33,7 @@ export async function triggerNightmare(regionKey, {actorIds = null} = {}) {
   });
 
   if (!targetTokens.length) {
-    ui.notifications.warn(game.i18n.localize("BOB_NIGHTMARES.Nightmares.ErrorNoTargets"));
+    ui.notifications.warn(game.i18n.localize("BOB_NIGHTTIME.Nightmares.ErrorNoTargets"));
     return false;
   }
 
@@ -47,7 +47,7 @@ export async function triggerNightmare(regionKey, {actorIds = null} = {}) {
 
   await ChatMessage.create({
     content,
-    speaker: ChatMessage.getSpeaker({alias: game.i18n.localize("BOB_NIGHTMARES.Speaker.Nightmare")}),
+    speaker: ChatMessage.getSpeaker({alias: game.i18n.localize("BOB_NIGHTTIME.Speaker.Nightmare")}),
     flags: {
       [MODULE_ID]: {
         kind: "nightmare",
@@ -80,7 +80,7 @@ export async function triggerNightmare(regionKey, {actorIds = null} = {}) {
 export async function rollAmbushCheck(regionKey, {aronRank2 = false, whisper = false} = {}) {
   const region = discoverRegions().find((entry) => entry.key === regionKey && entry.ambush);
   if (!region) {
-    ui.notifications.error(game.i18n.localize("BOB_NIGHTMARES.Ambushes.ErrorNoRegion"));
+    ui.notifications.error(game.i18n.localize("BOB_NIGHTTIME.Ambushes.ErrorNoRegion"));
     return false;
   }
 
@@ -105,7 +105,7 @@ export async function rollAmbushCheck(regionKey, {aronRank2 = false, whisper = f
 
   await ChatMessage.create({
     content,
-    speaker: ChatMessage.getSpeaker({alias: game.i18n.localize("BOB_NIGHTMARES.Ambushes.Speaker")}),
+    speaker: ChatMessage.getSpeaker({alias: game.i18n.localize("BOB_NIGHTTIME.Ambushes.Speaker")}),
     whisper: whisperIds,
     flags: {
       [MODULE_ID]: {

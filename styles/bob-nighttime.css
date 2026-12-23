@@ -1,17 +1,17 @@
 /* Bastion of Blasphemies Nightmares. All selectors are module-prefixed. */
 
-#bastion-campaign-manager .panel.active[data-tab="environment"] fieldset.bob-nightmares-environment {
+#bastion-campaign-manager .panel.active[data-tab="environment"] fieldset.bob-nighttime-environment {
   margin-top: var(--spacer-8, 0.5rem);
 }
 
-.bob-nightmares-environment .bob-nightmares-environment-actions {
+.bob-nighttime-environment .bob-nighttime-environment-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: var(--spacer-8, 0.5rem);
 }
 
-.bob-nightmares-environment-button {
+.bob-nighttime-environment-button {
   align-items: center;
   background: #f7f4ed;
   border: 1px solid #c9a227;
@@ -28,17 +28,17 @@
   white-space: nowrap;
 }
 
-.bob-nightmares-environment-button:hover {
+.bob-nighttime-environment-button:hover {
   background: #e8e0cf;
 }
 
-.bob-nightmares-dialog .bnm-form {
+.bob-nighttime-dialog .bnt-form {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
-.bob-nightmares-dialog .bnm-region-detail {
+.bob-nighttime-dialog .bnt-region-detail {
   background: color-mix(in srgb, var(--color-bastion-gold, #c9a227) 6%, transparent);
   border: 1px solid var(--color-border-light-primary, #c9c7b8);
   border-radius: 4px;
@@ -46,16 +46,16 @@
   padding: 0.45rem 0.65rem;
 }
 
-.bob-nightmares-dialog .bnm-detail-line {
+.bob-nighttime-dialog .bnt-detail-line {
   margin: 0.15rem 0;
 }
 
-.bob-nightmares-dialog .bnm-warning {
+.bob-nighttime-dialog .bnt-warning {
   color: var(--color-level-error, #b02c26);
   font-weight: 600;
 }
 
-.bob-nightmares-dialog .bnm-party {
+.bob-nighttime-dialog .bnt-party {
   border: 1px solid var(--color-border-light-primary, #c9c7b8);
   border-radius: 4px;
   display: flex;
@@ -65,55 +65,55 @@
   padding: 0.45rem 0.65rem;
 }
 
-.bob-nightmares-dialog .bnm-party legend {
+.bob-nighttime-dialog .bnt-party legend {
   font-weight: bold;
   padding: 0 0.25rem;
 }
 
-.bob-nightmares-dialog .bnm-party-member {
+.bob-nighttime-dialog .bnt-party-member {
   align-items: center;
   display: flex;
   gap: 0.4rem;
 }
 
-.bob-nightmares-dialog .bnm-party-member img {
+.bob-nighttime-dialog .bnt-party-member img {
   border: none;
   border-radius: 2px;
 }
 
-.bob-nightmares-dialog .bnm-ambush-preview {
+.bob-nighttime-dialog .bnt-ambush-preview {
   margin: 0;
 }
 
-.bob-nightmares-card,
+.bob-nighttime-card,
 .bob-night-ambush-card {
   max-width: 560px;
 }
 
-.bob-nightmares-card .bnm-card-titles,
-.bob-night-ambush-card .bnm-card-titles {
+.bob-nighttime-card .bnt-card-titles,
+.bob-night-ambush-card .bnt-card-titles {
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
 }
 
-.bob-nightmares-card .bnm-chapter {
+.bob-nighttime-card .bnt-chapter {
   font-size: var(--font-size-12, 0.75rem);
   margin: 0;
   opacity: 0.85;
 }
 
-.bob-nightmares-card .bnm-gm-details {
+.bob-nighttime-card .bnt-gm-details {
   border-top: 1px solid var(--color-border-light-primary, #6f6c66);
   margin-top: 0.5rem;
   padding-top: 0.4rem;
 }
 
-.bob-nightmares-card .bnm-effect-line {
+.bob-nighttime-card .bnt-effect-line {
   margin: 0.25rem 0;
 }
 
-.bob-nightmares-effect-link,
+.bob-nighttime-effect-link,
 .nightmare-effect-link {
   align-items: center;
   cursor: grab;
@@ -122,37 +122,37 @@
   gap: 0.25rem;
 }
 
-.bob-nightmares-effect-link img,
+.bob-nighttime-effect-link img,
 .nightmare-effect-link img {
   border: none;
   vertical-align: middle;
 }
 
-.bob-nightmares-card .bnm-missing-effect {
+.bob-nighttime-card .bnt-missing-effect {
   color: var(--color-level-error, #b02c26);
 }
 
-.bob-nightmares-card .bnm-outcomes {
+.bob-nighttime-card .bnt-outcomes {
   margin: 0.25rem 0 0;
   padding-left: 1.1rem;
 }
 
-.bob-nightmares-card .bnm-outcomes li {
+.bob-nighttime-card .bnt-outcomes li {
   margin: 0.15rem 0;
 }
 
-.bob-nightmares-card .bnm-critical p,
-.bob-nightmares-card .bnm-research p,
-.bob-night-ambush-card .bnm-ambush-rules p {
+.bob-nighttime-card .bnt-critical p,
+.bob-nighttime-card .bnt-research p,
+.bob-night-ambush-card .bnt-ambush-rules p {
   margin: 0.25rem 0;
 }
 
-.bob-night-ambush-card .bnm-success {
+.bob-night-ambush-card .bnt-success {
   color: var(--color-level-success, #1f7a33);
   font-weight: 700;
 }
 
-.bob-night-ambush-card .bnm-failure {
+.bob-night-ambush-card .bnt-failure {
   color: var(--color-level-error, #b02c26);
   font-weight: 700;
 }

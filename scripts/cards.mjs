@@ -24,7 +24,7 @@ export async function enrichHTML(html) {
   try {
     return await TextEditor.implementation.enrichHTML(String(html ?? ""), {async: true});
   } catch(error) {
-    console.warn("bob-nightmares | Could not enrich chat content", error);
+    console.warn("bob-nighttime | Could not enrich chat content", error);
     return escapeHTML(html);
   }
 }
@@ -50,11 +50,11 @@ export function resolvePhobiaEffect(nightmare) {
 
 function effectLink(item, fallbackLabel) {
   if (!item) {
-    return `<span class="bnm-missing-effect">${escapeHTML(fallbackLabel)} <em>(effect item not found)</em></span>`;
+    return `<span class="bnt-missing-effect">${escapeHTML(fallbackLabel)} <em>(effect item not found)</em></span>`;
   }
   const uuid = item.uuid ?? `Item.${item.id}`;
   const img = item.img ?? "icons/svg/mystery-man.svg";
-  return `<a class="bob-nightmares-effect-link" data-item-uuid="${escapeHTML(uuid)}" data-item-id="${escapeHTML(item.id ?? "")}" draggable="true"><img src="${escapeHTML(img)}" width="24" height="24" alt=""/> ${escapeHTML(item.name)}</a>`;
+  return `<a class="bob-nighttime-effect-link" data-item-uuid="${escapeHTML(uuid)}" data-item-id="${escapeHTML(item.id ?? "")}" draggable="true"><img src="${escapeHTML(img)}" width="24" height="24" alt=""/> ${escapeHTML(item.name)}</a>`;
 }
 
 /**
@@ -84,40 +84,40 @@ export async function buildNightmareContent(region) {
   const phobiaName = nm.phobiaLabel || "Chapter phobia";
 
   return `
-<div class="pf2e chat-card item-card bob-nightmares-card" data-region="${escapeHTML(region.key)}">
+<div class="pf2e chat-card item-card bob-nighttime-card" data-region="${escapeHTML(region.key)}">
     <header class="card-header flexrow">
         <img src="icons/svg/sleep.svg" title="${escapeHTML(nm.title)}" width="36" height="36" alt=""/>
-        <div class="bnm-card-titles">
+        <div class="bnt-card-titles">
             <h3>Nightmare: ${escapeHTML(nm.title)}</h3>
-            <p class="bnm-chapter"><em>${escapeHTML(region.areaTitle)}</em></p>
+            <p class="bnt-chapter"><em>${escapeHTML(region.areaTitle)}</em></p>
         </div>
     </header>
     <div class="card-content">
         <p>The dream begins with the sinister figure carrying his staff and eerie green-glowing lantern...</p>
         <section class="tags paizo-style">${traitTags}</section>
 
-        <div class="bnm-gm-details" data-visibility="gm">
-            <p class="bnm-source"><strong>Source:</strong> ${sourceLink}</p>
-            <p class="bnm-effect-line">
+        <div class="bnt-gm-details" data-visibility="gm">
+            <p class="bnt-source"><strong>Source:</strong> ${sourceLink}</p>
+            <p class="bnt-effect-line">
                 <strong>Phobia effect (${escapeHTML(phobiaName)}):</strong>
                 ${effectLink(phobiaItem, `Effect: ${nm.phobiaLabel}`)}
             </p>
-            <p class="bnm-effect-line">
+            <p class="bnt-effect-line">
                 <strong>Unsettled effect:</strong><br/><br/>
                 ${effectLink(unsettledItem, "Effect: Unsettled")}
             </p>
 
-            <div class="bnm-critical">
+            <div class="bnt-critical">
                 <p>${critFailHtml}</p>
             </div>
 
-            <div class="bnm-research">
+            <div class="bnt-research">
                 <p><strong>Lucid Nightmares Research (Maximum RP 5)</strong></p>
                 <p>${researchHtml}</p>
             </div>
 
             <hr/>
-            <ul class="bnm-outcomes">
+            <ul class="bnt-outcomes">
                 <li><strong>Critical Success:</strong> Lucid nightmare — the PC may attempt the Research checks above; no ill effect on waking.</li>
                 <li><strong>Success:</strong> No effect.</li>
                 <li><strong>Failure:</strong> Unsettled for 24 hours. The first time during this period when the PC gains the Frightened condition, increase its value by 1 (curse effect).</li>
@@ -151,7 +151,7 @@ export async function buildAmbushContent(region, outcome) {
     enrichHTML(ab.rulesHtml)
   ]);
 
-  const outcomeClass = outcome.success ? "bnm-success" : "bnm-failure";
+  const outcomeClass = outcome.success ? "bnt-success" : "bnt-failure";
   const outcomeText = outcome.success
     ? "Success — the camp is undisturbed."
     : "Failure — the camp is ambushed!";
@@ -160,7 +160,7 @@ export async function buildAmbushContent(region, outcome) {
 <div class="pf2e chat-card item-card bob-night-ambush-card" data-region="${escapeHTML(region.key)}">
     <header class="card-header flexrow">
         <img src="icons/svg/skull.svg" title="${escapeHTML(region.areaTitle)}" width="36" height="36" alt=""/>
-        <div class="bnm-card-titles">
+        <div class="bnt-card-titles">
             <h3>Night Ambush — ${escapeHTML(region.areaTitle)}</h3>
         </div>
     </header>
@@ -173,7 +173,7 @@ export async function buildAmbushContent(region, outcome) {
         <div data-visibility="gm">
             <hr/>
             <p><strong>Encounter:</strong> ${escapeHTML(ab.level)} — ${creatureHtml}</p>
-            <div class="bnm-ambush-rules">
+            <div class="bnt-ambush-rules">
                 <p><strong>Ambush details:</strong></p>
                 ${rulesHtml}
             </div>

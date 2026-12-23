@@ -24,7 +24,7 @@ import {ensureUnsettledEffect} from "./effects.mjs";
  */
 export function openNightmaresDialog({region = null} = {}) {
   if (!game.user?.isGM) {
-    ui.notifications.warn(game.i18n.localize("BOB_NIGHTMARES.GmOnly"));
+    ui.notifications.warn(game.i18n.localize("BOB_NIGHTTIME.GmOnly"));
     return null;
   }
   const existing = foundry.applications.instances.get(NightmaresDialog.DEFAULT_OPTIONS.id);
@@ -47,7 +47,7 @@ export function openNightmaresDialog({region = null} = {}) {
  */
 export function openAmbushesDialog({region = null} = {}) {
   if (!game.user?.isGM) {
-    ui.notifications.warn(game.i18n.localize("BOB_NIGHTMARES.GmOnly"));
+    ui.notifications.warn(game.i18n.localize("BOB_NIGHTTIME.GmOnly"));
     return null;
   }
   const existing = foundry.applications.instances.get(AmbushesDialog.DEFAULT_OPTIONS.id);
@@ -66,7 +66,7 @@ export function openAmbushesDialog({region = null} = {}) {
 function createEnvironmentButton({icon, labelKey, tooltipKey, onClick}) {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "bob-nightmares-environment-button";
+  button.className = "bob-nighttime-environment-button";
   button.dataset.tooltip = game.i18n.localize(tooltipKey);
   button.setAttribute("aria-label", game.i18n.localize(labelKey));
   const iconElement = document.createElement("i");
@@ -88,31 +88,31 @@ function injectCampaignManagerEnvironment(app) {
   const root = app.element instanceof HTMLElement ? app.element : app.element?.[0];
   const panel = root?.querySelector?.('.panel[data-tab="environment"]');
   if (!panel) return;
-  if (panel.querySelector(":scope > .bob-nightmares-environment")) return;
+  if (panel.querySelector(":scope > .bob-nighttime-environment")) return;
 
   const fieldset = document.createElement("fieldset");
-  fieldset.className = "bob-nightmares-environment";
+  fieldset.className = "bob-nighttime-environment";
 
   const legend = document.createElement("legend");
-  legend.textContent = game.i18n.localize("BOB_NIGHTMARES.Environment.Legend");
+  legend.textContent = game.i18n.localize("BOB_NIGHTTIME.Environment.Legend");
 
   const hint = document.createElement("p");
   hint.className = "hint";
-  hint.textContent = game.i18n.localize("BOB_NIGHTMARES.Environment.Hint");
+  hint.textContent = game.i18n.localize("BOB_NIGHTTIME.Environment.Hint");
 
   const actions = document.createElement("div");
-  actions.className = "bob-nightmares-environment-actions";
+  actions.className = "bob-nighttime-environment-actions";
   actions.append(
     createEnvironmentButton({
       icon: "fa-ghost",
-      labelKey: "BOB_NIGHTMARES.Environment.Nightmares",
-      tooltipKey: "BOB_NIGHTMARES.Environment.NightmaresTooltip",
+      labelKey: "BOB_NIGHTTIME.Environment.Nightmares",
+      tooltipKey: "BOB_NIGHTTIME.Environment.NightmaresTooltip",
       onClick: () => openNightmaresDialog()
     }),
     createEnvironmentButton({
       icon: "fa-campground",
-      labelKey: "BOB_NIGHTMARES.Environment.Ambushes",
-      tooltipKey: "BOB_NIGHTMARES.Environment.AmbushesTooltip",
+      labelKey: "BOB_NIGHTTIME.Environment.Ambushes",
+      tooltipKey: "BOB_NIGHTTIME.Environment.AmbushesTooltip",
       onClick: () => openAmbushesDialog()
     })
   );
@@ -132,12 +132,12 @@ function injectCampaignManagerEnvironment(app) {
 function onRenderChatMessageHTML(message, html) {
   const root = html instanceof HTMLElement ? html : html?.[0] ?? html;
   if (!(root instanceof HTMLElement)) return;
-  if (root.dataset.bnmDragBound === "true") return;
-  root.dataset.bnmDragBound = "true";
+  if (root.dataset.bntDragBound === "true") return;
+  root.dataset.bntDragBound = "true";
 
   root.addEventListener("dragstart", (event) => {
     const target = event.target instanceof Element
-      ? event.target.closest(".bob-nightmares-effect-link, .nightmare-effect-link")
+      ? event.target.closest(".bob-nighttime-effect-link, .nightmare-effect-link")
       : null;
     if (!target || !root.contains(target)) return;
 
@@ -175,7 +175,7 @@ const api = {
 Hooks.once("init", () => {
   const module = game.modules.get(MODULE_ID);
   if (module) module.api = api;
-  globalThis.bobNightmares = api;
+  globalThis.bobNighttime = api;
 });
 
 Hooks.once("ready", async () => {

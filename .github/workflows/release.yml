@@ -37,7 +37,7 @@ jobs:
           base = f"https://github.com/{repo}"
           release_manifest = dict(manifest)
           release_manifest["manifest"] = f"{base}/releases/latest/download/module.json"
-          release_manifest["download"] = f"{base}/releases/download/{tag}/bob-nightmares.zip"
+          release_manifest["download"] = f"{base}/releases/download/{tag}/bob-nighttime.zip"
 
           dist = root / "dist"
           dist.mkdir(exist_ok=True)
@@ -53,7 +53,7 @@ jobs:
               "LICENSE",
               "CHANGELOG.md",
           ]
-          with zipfile.ZipFile(dist / "bob-nightmares.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+          with zipfile.ZipFile(dist / "bob-nighttime.zip", "w", zipfile.ZIP_DEFLATED) as archive:
               for item in include:
                   path = root / item
                   if path.is_dir():
@@ -64,7 +64,7 @@ jobs:
                       archive.write(path, item)
                   else:
                       raise SystemExit(f"Missing required package file: {item}")
-          print(f"Built {dist / 'bob-nightmares.zip'} for {tag}")
+          print(f"Built {dist / 'bob-nighttime.zip'} for {tag}")
           PY
 
       - name: Publish GitHub release
@@ -75,9 +75,9 @@ jobs:
           set -euo pipefail
           TAG="${GITHUB_REF_NAME}"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/module.json dist/bob-nightmares.zip --clobber
+            gh release upload "$TAG" dist/module.json dist/bob-nighttime.zip --clobber
           else
-            gh release create "$TAG" dist/module.json dist/bob-nightmares.zip \
+            gh release create "$TAG" dist/module.json dist/bob-nighttime.zip \
               --title "v${TAG#v}" --generate-notes --verify-tag --latest
           fi
 

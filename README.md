@@ -1,8 +1,8 @@
-# Bastion of Blasphemies Nightmares
+# Bastion of Blasphemies Nighttime
 
 An **unofficial companion module** for the Foundry VTT module [Pathfinder: Bastion of Blasphemies](https://foundryvtt.com/packages/pf2e-bastion-of-blasphemies).
 
-It turns the **Nightmares** and **Night Ambushes** macros into a maintained module for the Bastion Campaign Manager:
+It turns the **Nightmares** and **Night Ambushes** macros into a maintained module for the Bastion Campaign Manager. Version 2.0.0 rebrands the module from **Bastion of Blasphemies Nightmares** (`bob-nightmares`) to **Nighttime** (`bob-nighttime`) now that it covers ambushes as well.
 
 - Adds **Nightmares** and **Night Ambushes** buttons to the **Environment** tab of the Campaign Manager.
 - Preselects the party's current unlocked region from the Campaign Manager.
@@ -17,6 +17,30 @@ It turns the **Nightmares** and **Night Ambushes** macros into a maintained modu
 
 This module does not contain Bastion module code, journal prose, artwork, fonts, or packs. It reads chapter nightmare and ambush data from the copy of *Bastion of Blasphemies* already imported in your world. It is not affiliated with or endorsed by Paizo Inc. or Foundry Gaming LLC.
 
+## Screenshots
+
+![Nightmares & Ambushes section in the Campaign Manager's Environment tab](docs/images/environment-tab.png)
+
+*The **Nightmares & Ambushes** section in the Campaign Manager's **Environment** tab.*
+
+![Nightmares dialog with region details, journal link, and party checklist](docs/images/nightmares-dialog.png)
+
+*The **Nightmares** dialog with region-aware details and party token targets.*
+
+![Night Ambushes dialog with flat check preview, journal link, and options](docs/images/ambushes-dialog.png)
+
+*The **Night Ambushes** dialog with the region flat check, journal link, Aron Mordimus option, and whisper option.*
+
+![Nightmare chat card with checks, effects, and GM details](docs/images/nightmare-card.png)
+
+*The **Nightmare** chat card with the Will save, GM-only effect drag links, critical failure text, and clickable Lucid Nightmare Research checks.*
+
+![Night Ambush chat card showing a failed flat check](docs/images/ambush-card.png)
+
+*The **Night Ambush** result card after a failed flat check, with encounter link, ambush notes, and night rules.*
+
+Screenshots use the module running in a test world with the Bastion of Blasphemies journals imported.
+
 ## Requirements
 
 - Foundry Virtual Tabletop 14 (minimum 14.368, verified 14)
@@ -28,10 +52,10 @@ This module does not contain Bastion module code, journal prose, artwork, fonts,
 Install with this manifest URL in Foundry's **Add-on Modules → Install Module** screen:
 
 ```text
-https://github.com/csagataj2/bob-nightmares/releases/latest/download/module.json
+https://github.com/csagataj2/bob-nighttime/releases/latest/download/module.json
 ```
 
-Enable **Bastion of Blasphemies Nightmares** in your world.
+Enable **Bastion of Blasphemies Nighttime** in your world.
 
 ## Usage
 
@@ -40,12 +64,12 @@ Open the Campaign Manager (the launcher in the Actors directory, or the **Open C
 If you still have the original **Nightmares** or **Night Ambushes** world macros, replace their script with a call to the module API to keep using them from the hotbar:
 
 ```js
-globalThis.bobNightmares.openNightmares(); // or openAmbushes()
+globalThis.bobNighttime.openNightmares(); // or openAmbushes()
 ```
 
 ### Macro API
 
-`game.modules.get("bob-nightmares").api` and `globalThis.bobNightmares` expose:
+`game.modules.get("bob-nighttime").api` and `globalThis.bobNighttime` expose:
 
 - `openNightmares({region}?)` — open the Nightmares dialog (GM only).
 - `openAmbushes({region}?)` — open the Night Ambushes dialog (GM only).
